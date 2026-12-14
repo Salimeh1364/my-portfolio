@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { Project, dictionary, Language } from "./Dictionary";
@@ -16,6 +17,32 @@ export default function ProjectModal({
   onClose,
 }: ProjectModalProps) {
   const t = dictionary[lang];
+  const videoRef = useRef<HTMLVideoElement>(null);
+  // Start muted so the browser allows autoplay. Reset when another project opens.
+  const [isMuted, setIsMuted] = useState(true);
+  const isIranova = project?.video === "/iranova-demo.mp4";
+  // designlens-demo.mp4 includes black bars; the modal crops to the app frame.
+  const isDesignLens = project?.video === "/designlens-demo.mp4";
+
+  useEffect(() => {
+    setIsMuted(true);
+  }, [project?.id]);
+
+  const toggleMute = (event: MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
+  };
+
+  const muteLabel = isMuted
+    ? lang === "de"
+      ? "Ton einschalten"
+      : "Unmute"
+    : lang === "de"
+      ? "Stummschalten"
+      : "Mute";
 
   return (
     <AnimatePresence>
@@ -52,20 +79,23 @@ export default function ProjectModal({
             <div className="overflow-y-auto p-6 md:p-10 space-y-8 font-sans">
               {/* Image Preview */}
               {(project.video || project.image) && (
-              <div className={`relative w-full overflow-hidden border border-[#E0D2C5] ${project.video ? "aspect-video rounded-[2rem] bg-[#f2ebd9]" : "h-[240px] md:h-[300px] rounded-[20px] bg-[#EFE5DC]"}`}>
+              <div className={`relative w-full overflow-hidden border border-[#E0D2C5] ${project.video ? `rounded-[2rem] bg-[#f2ebd9] ${isDesignLens ? "aspect-[1920/963]" : "aspect-video"}` : "h-[240px] rounded-[20px] bg-[#EFE5DC] md:h-[300px]"}`}>
                 {project.video ? (
                   <video
-                    ref={(node) => {
+                    ref={isIranova ? videoRef : (node) => {
+                      // Muted on the DOM node so the browser allows autoplay.
                       if (node) node.muted = true;
                     }}
                     src={project.video}
                     autoPlay
                     loop
-                    muted
+                    muted={isIranova ? isMuted : true}
                     playsInline
                     preload="auto"
                     aria-label={`${project.title} demo`}
-                    className="h-full w-full object-contain bg-[#f2ebd9]"
+                    // 73.5% hides the recorded black bars and keeps the app in frame.
+                    style={isDesignLens ? { objectPosition: "center 73.5%" } : undefined}
+                    className={isDesignLens ? "absolute inset-0 h-full w-full bg-[#f2ebd9] object-cover" : "h-full w-full bg-[#f2ebd9] object-contain"}
                   />
                 ) : project.image ? (
                   <Image
@@ -75,6 +105,18 @@ export default function ProjectModal({
                     className="object-cover"
                   />
                 ) : null}
+                {/* Bottom-right keeps this clear of the modal close button. */}
+                {isIranova && (
+                  <button
+                    type="button"
+                    onClick={toggleMute}
+                    aria-label={muteLabel}
+                    aria-pressed={!isMuted}
+                    className="absolute bottom-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/70 bg-white/40 text-[#2C2825] shadow-[0_4px_16px_rgba(44,40,37,0.12)] backdrop-blur-md transition-colors hover:bg-white/60 sm:bottom-4 sm:right-4 sm:h-9 sm:w-9"
+                  >
+                    {isMuted ? <MutedIcon /> : <SpeakerIcon />}
+                  </button>
+                )}
               </div>
               )}
 
@@ -166,5 +208,25 @@ export default function ProjectModal({
         </div>
       )}
     </AnimatePresence>
+  );
+}
+
+function MutedIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M11 5 6 9H3v6h3l5 4V5z" />
+      <path d="m16 9 6 6" />
+      <path d="m22 9-6 6" />
+    </svg>
+  );
+}
+
+function SpeakerIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M11 5 6 9H3v6h3l5 4V5z" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+      <path d="M18.5 6a8.5 8.5 0 0 1 0 12" />
+    </svg>
   );
 }
