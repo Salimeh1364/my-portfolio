@@ -93,15 +93,38 @@ export default function ProjectModal({
                 </h3>
               </div>
 
-              {/* Description */}
-              <p className="text-[#5C534E] text-base leading-relaxed font-light">
-                {project.fullDesc}
-              </p>
+              {/* Overview, or the plain description used by the other projects. */}
+              {project.detail ? (
+                <div className="space-y-6">
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-bold tracking-widest uppercase text-[#2C2825]">
+                      {t.detailOverview}
+                    </h4>
+                    <p className="text-[#5C534E] text-base leading-relaxed font-light">
+                      {project.detail.overview}
+                    </p>
+                  </div>
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-bold tracking-widest uppercase text-[#2C2825]">
+                      {t.detailFeatures}
+                    </h4>
+                    <ul className="list-disc space-y-2 pl-5 text-sm md:text-base font-light leading-relaxed text-[#5C534E]">
+                      {project.detail.features.map((feature) => (
+                        <li key={feature}>{feature}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ) : (
+                <p className="text-[#5C534E] text-base leading-relaxed font-light">
+                  {project.fullDesc}
+                </p>
+              )}
 
               {/* Tech Stack Chips */}
               <div className="space-y-3">
                 <h4 className="text-xs font-bold tracking-widest uppercase text-[#2C2825]">
-                  Technologies Used:
+                  {t.detailTech}
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {project.techStack.map((tech, i) => (

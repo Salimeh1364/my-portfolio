@@ -12,6 +12,11 @@ export interface Project {
   demoUrl?: string;
   githubUrl?: string;
   status?: string;
+  // Structured Read More copy. Card text stays in shortDesc.
+  detail?: {
+    overview: string;
+    features: string[];
+  };
 }
 
 export interface SkillGroup {
@@ -148,22 +153,62 @@ const designLensDe: Project = {
     "Responsive Frontend-Anwendung mit wiederverwendbaren Komponenten und einem Sprachwechsel zwischen Englisch und Deutsch, entstanden mit KI-gestützter Entwicklung und schrittweiser Verfeinerung.",
 };
 
+// Shared Iranova copy. Persian is not a Dictionary language (only "de" | "en").
+const iranovaTitle = "Iranova — Immersive 3D Art & Culture Gallery";
+const iranovaTag =
+  "NEXT.JS / TYPESCRIPT / THREE.JS / REACT THREE FIBER / WEBGL / TAILWIND CSS / I18N (EN / DE / FA)";
+const iranovaTech = [
+  "Next.js",
+  "TypeScript",
+  "Three.js",
+  "React Three Fiber",
+  "WebGL",
+  "Tailwind CSS",
+  "i18n (EN / DE / FA)",
+];
+// Swap these two constants to point the modal buttons at another deployment or repo.
+const iranovaDemoUrl = "https://iranova.vercel.app/";
+const iranovaGithubUrl = "https://github.com/Salimeh1364";
 const galleryDescriptionEn =
-  "An interactive 3D art gallery featuring immersive environments, smooth animations, and engaging visual experiences.";
+  "An interactive 3D art and culture gallery featuring multilingual support (EN, DE, FA), realistic museum lighting, walkable garden terrace access, and interactive artist biographies.";
+const iranovaOverviewEn =
+  "Interactive 3D museum experience celebrating Iranian art, poetry, and cultural heritage (Phase 1 completed).";
+const iranovaFeaturesEn = [
+  "First-person/pointer-lock and click-to-walk navigation",
+  "Classic fluted columns with warm architectural uplighting",
+  "Auto-opening glass doors leading to a walkable stone garden terrace",
+  "Glassmorphic artwork hover tooltips",
+  "Interactive multilingual artist biographies (EN · DE · FA)",
+];
+const iranovaOverviewDe =
+  "Interaktives 3D-Museumserlebnis, das iranische Kunst, Poesie und kulturelles Erbe feiert (Phase 1 abgeschlossen).";
+const iranovaFeaturesDe = [
+  "First-Person- und Pointer-Lock-Navigation sowie Klick-zum-Gehen",
+  "Klassische kannelierte Säulen mit warmer architektonischer Aufwärtsbeleuchtung",
+  "Automatisch öffnende Glastüren zu einer begehbaren Garten-Steinterrasse",
+  "Glasmorphe Hover-Tooltips für die Kunstwerke",
+  "Interaktive mehrsprachige Künstlerbiografien (EN · DE · FA)",
+];
 
 const applyFlowDescriptionEn =
   "A personal job application tracker to organize applications, monitor progress, and visualize job search statistics.";
 
 const galleryDe: Project = {
   id: "portfolio-brand",
-  title: "Immersive 3D Gallery",
-  tag: "Next.js / TypeScript / Three.js / React Three Fiber",
-  status: "In Arbeit",
+  title: iranovaTitle,
+  tag: iranovaTag,
+  // No status: finished projects do not show a badge. ApplyFlow still uses "Demnächst".
   shortDesc:
-    "Eine interaktive 3D-Kunstgalerie mit immersiven Umgebungen, flüssigen Animationen und ansprechenden visuellen Erlebnissen.",
-  fullDesc:
-    "Eine interaktive 3D-Kunstgalerie mit immersiven Umgebungen, flüssigen Animationen und ansprechenden visuellen Erlebnissen.",
-  techStack: ["Next.js", "TypeScript", "Three.js", "React Three Fiber"],
+    "Eine interaktive 3D-Kunst- und Kulturgalerie mit mehrsprachiger Unterstützung (EN, DE, FA), realistischer Museumsbeleuchtung, begehbarem Gartenzugang und interaktiven Künstlerbiografien.",
+  fullDesc: iranovaOverviewDe,
+  detail: {
+    overview: iranovaOverviewDe,
+    features: iranovaFeaturesDe,
+  },
+  techStack: iranovaTech,
+  video: "/iranova-demo.mp4",
+  demoUrl: iranovaDemoUrl,
+  githubUrl: iranovaGithubUrl,
 };
 
 const applyFlowDe: Project = {
@@ -180,12 +225,19 @@ const applyFlowDe: Project = {
 
 const galleryEn: Project = {
   id: "portfolio-brand",
-  title: "Immersive 3D Gallery",
-  tag: "Next.js / TypeScript / Three.js / React Three Fiber",
-  status: "In Progress",
+  title: iranovaTitle,
+  tag: iranovaTag,
+  // No status: finished projects do not show a badge. ApplyFlow still uses "Coming Soon".
   shortDesc: galleryDescriptionEn,
-  fullDesc: galleryDescriptionEn,
-  techStack: ["Next.js", "TypeScript", "Three.js", "React Three Fiber"],
+  fullDesc: iranovaOverviewEn,
+  detail: {
+    overview: iranovaOverviewEn,
+    features: iranovaFeaturesEn,
+  },
+  techStack: iranovaTech,
+  video: "/iranova-demo.mp4",
+  demoUrl: iranovaDemoUrl,
+  githubUrl: iranovaGithubUrl,
 };
 
 const applyFlowEn: Project = {
@@ -224,6 +276,9 @@ export const dictionary = {
     modalBtnDemo: "LIVE DEMO ANSEHEN",
     modalBtnGithub: "GITHUB",
     modalClose: "Schließen",
+    detailOverview: "Überblick & Rolle",
+    detailFeatures: "Wichtige Funktionen",
+    detailTech: "Tech-Stack",
     readMore: "Mehr lesen",
     backToTop: "Nach oben",
     skillGroups: [
@@ -266,6 +321,9 @@ export const dictionary = {
     modalBtnDemo: "VIEW LIVE DEMO",
     modalBtnGithub: "GITHUB",
     modalClose: "Close",
+    detailOverview: "Overview & Role",
+    detailFeatures: "Key Features",
+    detailTech: "Tech Stack",
     readMore: "Read More",
     backToTop: "Back to top",
     skillGroups: [
