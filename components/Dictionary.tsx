@@ -48,7 +48,7 @@ const skillItems = {
     "Automated testing and GitHub Actions CI (in current portfolio projects)",
   ],
   ai: [
-    "AI coding tools for implementation support, debugging and code refinement",
+    "AI-assisted development with Cursor and AI agents: task breakdown, code review, debugging, testing and refinement",
   ],
 };
 
@@ -57,9 +57,9 @@ const experiences: Experience[] = [
     role: "Self-study & Portfolio Projects",
     meta: "Aug 2026 – Present",
     points: [
-      "Building and extending portfolio projects, including a 3D gallery and new features for DesignLens.",
+      "Built DesignLens, a bilingual (EN/DE) AI-powered UI/UX critique tool with Next.js, TypeScript and the Gemini API that turns layout and UX analysis into actionable feedback.",
+      "Built Iranova, an immersive first-person 3D gallery of Iranian art and culture with Next.js, TypeScript, Three.js and React Three Fiber; trilingual (EN/DE/FA) with Persian right-to-left support, WASD and mobile walk-pad controls, detail cards with photographer credits, ambient sound, and optimized mobile rendering.",
       "Adding automated testing and GitHub Actions CI to these projects.",
-      "Preparing for the telc German B1 exam; B2 course planned.",
     ],
   },
   {
@@ -116,7 +116,7 @@ const additionalExperiences: Experience[] = [
 ];
 
 const education = [
-  "MSc in Information Technology Management — Berlin School of Business and Innovation (BSBI), Berlin | Oct 2024 – Aug 2026 | First term online from Iran, moved to Berlin in Feb 2025 | Official certificate pending",
+  "MSc in Information Technology Management — Berlin School of Business and Innovation (BSBI), Berlin | Oct 2024 – Aug 2026 | First term online from Iran, moved to Berlin in Feb 2025",
   "MSc in Computer Cognition Technology — University of Mysore, India | 2011 – Jun 2013",
   "BSc in Computer Software Engineering — University of Science and Application, Iran | 2007 – 2010",
 ];
@@ -125,10 +125,16 @@ const certificates = [
   "Web Development Course (54 hours) | Certificate: 27 Jan 2020",
 ];
 
-const languages = [
+const languagesDe = [
+  "Persisch / Farsi: Muttersprache",
+  "Englisch: Fließend",
+  "Deutsch: B1, B2 in Vorbereitung",
+];
+
+const languagesEn = [
   "Persian / Farsi: Native",
   "English: Fluent",
-  "German: B1 (telc exam upcoming, B2 planned)",
+  "German: B1, B2 in progress",
 ];
 
 const designLensEn: Project = {
@@ -197,7 +203,7 @@ const galleryDe: Project = {
   id: "portfolio-brand",
   title: iranovaTitle,
   tag: iranovaTag,
-  // No status: finished projects do not show a badge. ApplyFlow still uses "Demnächst".
+  // No status: finished projects do not show a badge. ApplyFlow still uses "In Entwicklung".
   shortDesc:
     "Eine interaktive 3D-Kunst- und Kulturgalerie mit mehrsprachiger Unterstützung (EN, DE, FA), realistischer Museumsbeleuchtung, begehbarem Gartenzugang und interaktiven Künstlerbiografien.",
   fullDesc: iranovaOverviewDe,
@@ -215,7 +221,7 @@ const applyFlowDe: Project = {
   id: "minimal-app",
   title: "ApplyFlow",
   tag: "Next.js / TypeScript / Supabase / Recharts",
-  status: "Demnächst",
+  status: "In Entwicklung",
   shortDesc:
     "Ein persönlicher Bewerbungstracker, um Bewerbungen zu organisieren, den Fortschritt zu verfolgen und Statistiken zur Jobsuche sichtbar zu machen.",
   fullDesc:
@@ -227,7 +233,7 @@ const galleryEn: Project = {
   id: "portfolio-brand",
   title: iranovaTitle,
   tag: iranovaTag,
-  // No status: finished projects do not show a badge. ApplyFlow still uses "Coming Soon".
+  // No status: finished projects do not show a badge. ApplyFlow still uses "In Development".
   shortDesc: galleryDescriptionEn,
   fullDesc: iranovaOverviewEn,
   detail: {
@@ -244,7 +250,7 @@ const applyFlowEn: Project = {
   id: "minimal-app",
   title: "ApplyFlow",
   tag: "Next.js / TypeScript / Supabase / Recharts",
-  status: "Coming Soon",
+  status: "In Development",
   shortDesc: applyFlowDescriptionEn,
   fullDesc: applyFlowDescriptionEn,
   techStack: ["Next.js", "TypeScript", "Supabase", "Recharts"],
@@ -254,11 +260,11 @@ export const dictionary = {
   de: {
     nav: { work: "Arbeiten", about: "Über mich", contact: "Kontakt" },
     name: "Salimeh Miranipour",
-    role: "Frontend Developer | React · JavaScript · TypeScript",
+    role: "Frontend Developer | React · TypeScript · Next.js | MSc IT Management",
     location: "Berlin, Germany",
     availability:
       "Berechtigt zur Vollzeitbeschäftigung in Deutschland | Offen für einen Umzug innerhalb Deutschlands",
-    subtitle: "Frontend Developer | React · JavaScript · TypeScript",
+    subtitle: "Frontend Developer | React · TypeScript · Next.js | MSc IT Management",
     title: "Salimeh Miranipour",
     desc: "Frontend-Entwicklerin mit 4 Jahren Erfahrung im Aufbau von React-Dashboards, Single-Page-Applications und wiederverwendbaren UI-Komponenten, mit REST-API-Anbindung und Umsetzung von Figma in Code.",
     btnWork: "PROJEKTE SEHEN",
@@ -266,7 +272,7 @@ export const dictionary = {
     projectsTitle: "AUSGEWÄHLTE ARBEITEN",
     aboutTitle: "ÜBER MICH",
     aboutDesc:
-      "Frontend-Entwicklerin mit 4 Jahren Erfahrung im Aufbau von React-Dashboards, Single-Page-Applications und wiederverwendbaren UI-Komponenten, mit REST-API-Anbindung und Umsetzung von Figma in Code. DesignLens ist eine zweisprachige (EN/DE) Next.js- und TypeScript-Anwendung, die die Gemini API für KI-basierte UI-Kritik nutzt; weitere Portfolio-Projekte, darunter eine 3D-Galerie, sind in Arbeit. MSc in IT Management (BSBI Berlin, 2026). Fließendes Englisch, Deutsch B1 (telc-Prüfung steht bevor, B2 geplant).",
+      "Frontend-Entwicklerin mit 4 Jahren Erfahrung in React, JavaScript und TypeScript. Ich baue Dashboards, Single-Page-Applications und wiederverwendbare UI-Komponenten, binde REST-APIs an und setze Figma-Designs in sauberen Code um. Mit einem MSc in IT Management (BSBI Berlin) verbinde ich technische Umsetzung mit Projekt- und Prozessverständnis. Aktuelle Projekte: DesignLens, ein KI-gestütztes UI/UX-Kritik-Tool (Next.js, TypeScript, Gemini API), und Iranova, eine mehrsprachige 3D-Kunstgalerie (Three.js, EN/DE/FA). Ich arbeite strukturiert mit KI-Coding-Tools wie Cursor: Aufgaben zerlegen, generierten Code prüfen, testen und verfeinern. Fließendes Englisch; Deutsch B1, B2 in Vorbereitung.",
     skillsTitle: "KENNTNISSE",
     experienceTitle: "BERUFSERFAHRUNG",
     additionalExperienceTitle: "WEITERE BERUFSERFAHRUNG",
@@ -293,17 +299,17 @@ export const dictionary = {
     additionalExperiences,
     education,
     certificates,
-    languages,
+    languages: languagesDe,
     projects: [designLensDe, galleryDe, applyFlowDe] as Project[],
   },
   en: {
     nav: { work: "Work", about: "About", contact: "Contact" },
     name: "Salimeh Miranipour",
-    role: "Frontend Developer | React · JavaScript · TypeScript",
+    role: "Frontend Developer | React · TypeScript · Next.js | MSc IT Management",
     location: "Berlin, Germany",
     availability:
       "Authorized for full-time work in Germany | Open to relocation within Germany",
-    subtitle: "Frontend Developer | React · JavaScript · TypeScript",
+    subtitle: "Frontend Developer | React · TypeScript · Next.js | MSc IT Management",
     title: "Salimeh Miranipour",
     desc: "Frontend Developer with 4 years of experience building React dashboards, single-page applications and reusable UI components, with REST API integration and Figma-to-code work.",
     btnWork: "VIEW WORK",
@@ -311,7 +317,7 @@ export const dictionary = {
     projectsTitle: "SELECTED WORKS",
     aboutTitle: "ABOUT ME",
     aboutDesc:
-      "Frontend Developer with 4 years of experience building React dashboards, single-page applications and reusable UI components, with REST API integration and Figma-to-code work. Built DesignLens, a bilingual (EN/DE) Next.js and TypeScript app that uses the Gemini API for AI-based UI critique, and currently working on further portfolio projects, including a 3D gallery. MSc in IT Management (BSBI Berlin, 2026). Fluent English, German B1 (telc exam upcoming, B2 planned).",
+      "Frontend developer with 4 years of experience in React, JavaScript and TypeScript, building dashboards, single-page applications and reusable UI components with REST API integration and Figma-to-code implementation. With an MSc in IT Management (BSBI Berlin), I combine hands-on development with project and process understanding. Recent work includes DesignLens, an AI-powered UI/UX critique tool (Next.js, TypeScript, Gemini API), and Iranova, a multilingual 3D art gallery (Three.js, EN/DE/FA). I use AI coding tools such as Cursor in a structured way: breaking work into tasks, reviewing generated code, testing and refining it. Fluent English; German B1, B2 in progress.",
     skillsTitle: "SKILLS",
     experienceTitle: "EXPERIENCE",
     additionalExperienceTitle: "ADDITIONAL WORK EXPERIENCE",
@@ -338,7 +344,7 @@ export const dictionary = {
     additionalExperiences,
     education,
     certificates,
-    languages,
+    languages: languagesEn,
     projects: [designLensEn, galleryEn, applyFlowEn] as Project[],
   },
 };
