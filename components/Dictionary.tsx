@@ -128,7 +128,7 @@ const certificates = [
 const languagesDe = [
   "Persisch / Farsi: Muttersprache",
   "Englisch: Fließend",
-  "Deutsch: B1, B2 in Vorbereitung",
+  "Deutsch: B1, B2 laufend",
 ];
 
 const languagesEn = [
@@ -272,7 +272,7 @@ export const dictionary = {
     projectsTitle: "AUSGEWÄHLTE ARBEITEN",
     aboutTitle: "ÜBER MICH",
     aboutDesc:
-      "Frontend-Entwicklerin mit 4 Jahren Erfahrung in React, JavaScript und TypeScript. Ich baue Dashboards, Single-Page-Applications und wiederverwendbare UI-Komponenten, binde REST-APIs an und setze Figma-Designs in sauberen Code um. Mit einem MSc in IT Management (BSBI Berlin) verbinde ich technische Umsetzung mit Projekt- und Prozessverständnis. Aktuelle Projekte: DesignLens, ein KI-gestütztes UI/UX-Kritik-Tool (Next.js, TypeScript, Gemini API), und Iranova, eine mehrsprachige 3D-Kunstgalerie (Three.js, EN/DE/FA). Ich arbeite strukturiert mit KI-Coding-Tools wie Cursor: Aufgaben zerlegen, generierten Code prüfen, testen und verfeinern. Fließendes Englisch; Deutsch B1, B2 in Vorbereitung.",
+      "Frontend-Entwicklerin mit 4 Jahren Erfahrung in React, JavaScript und TypeScript. Ich baue Dashboards, Single-Page-Applications und wiederverwendbare UI-Komponenten, binde REST-APIs an und setze Figma-Designs in sauberen Code um. Mit einem MSc in IT Management (BSBI Berlin) verbinde ich technische Umsetzung mit Projekt- und Prozessverständnis. Aktuelle Projekte: DesignLens, ein KI-gestütztes UI/UX-Kritik-Tool (Next.js, TypeScript, Gemini API), und Iranova, eine mehrsprachige 3D-Kunstgalerie (Three.js, EN/DE/FA). Ich arbeite strukturiert mit KI-Coding-Tools wie Cursor: Aufgaben zerlegen, generierten Code prüfen, testen und verfeinern. Fließendes Englisch; Deutsch B1, B2 laufend.",
     skillsTitle: "KENNTNISSE",
     experienceTitle: "BERUFSERFAHRUNG",
     additionalExperienceTitle: "WEITERE BERUFSERFAHRUNG",
