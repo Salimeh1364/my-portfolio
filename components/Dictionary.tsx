@@ -45,7 +45,7 @@ const skillItems = {
   ui: ["Material UI", "Ant Design", "Bootstrap", "Figma"],
   tools: ["Git", "GitHub", "Postman", "npm", "VS Code", "Agile/Scrum"],
   testing: [
-    "Automated testing and GitHub Actions CI (in current portfolio projects)",
+    "Vitest, GitHub Actions (Continuous Integration), Vercel (Continuous Delivery)",
   ],
   ai: [
     "AI-assisted development with Cursor and AI agents: task breakdown, code review, debugging, testing and refinement",
@@ -59,7 +59,7 @@ const experiences: Experience[] = [
     points: [
       "Built DesignLens, a bilingual (EN/DE) AI-powered UI/UX critique tool with Next.js, TypeScript and the Gemini API that turns layout and UX analysis into actionable feedback.",
       "Built Iranova, an immersive first-person 3D gallery of Iranian art and culture with Next.js, TypeScript, Three.js and React Three Fiber; trilingual (EN/DE/FA) with Persian right-to-left support, WASD and mobile walk-pad controls, detail cards with photographer credits, ambient sound, and optimized mobile rendering.",
-      "Adding automated testing and GitHub Actions CI to these projects.",
+      "Added Vitest unit tests and GitHub Actions CI workflows (lint, test, build) to DesignLens and Iranova.",
     ],
   },
   {

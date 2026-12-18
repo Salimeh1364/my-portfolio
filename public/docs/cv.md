@@ -10,13 +10,13 @@ Frontend: React, JavaScript (ES6+), TypeScript, Next.js, HTML5, CSS3, Tailwind C
 APIs & State: REST APIs, Axios, Context API, Gemini API (DesignLens)
 UI & Design: Material UI, Ant Design, Bootstrap, Figma
 Tools & Workflow: Git, GitHub, Postman, npm, VS Code, Agile/Scrum
-Testing & CI/CD: Automated testing and GitHub Actions CI (in current portfolio projects)
+Testing & CI/CD: Vitest, GitHub Actions (Continuous Integration), Vercel (Continuous Delivery)
 AI-assisted development with Cursor and AI agents: task breakdown, code review, debugging, testing and refinement
 PROFESSIONAL EXPERIENCE
 Self-study & Portfolio Projects	Aug 2026 – Present
 •	Built DesignLens, a bilingual (EN/DE) AI-powered UI/UX critique tool with Next.js, TypeScript and the Gemini API that turns layout and UX analysis into actionable feedback.
 •	Built Iranova, an immersive first-person 3D gallery of Iranian art and culture with Next.js, TypeScript, Three.js and React Three Fiber; trilingual (EN/DE/FA) with Persian right-to-left support, WASD and mobile walk-pad controls, detail cards with photographer credits, ambient sound, and optimized mobile rendering.
-•	Adding automated testing and GitHub Actions CI to these projects.
+•	Added Vitest unit tests and GitHub Actions CI workflows (lint, test, build) to DesignLens and Iranova.
 Frontend Developer  |  Anamis Electronic Vira Co., Iran	Feb 2024 – Aug 2024
 •	Built and maintained the React dashboard of a traffic-control platform that detects vehicle license plates, using Material UI and Ant Design.
 •	Connected the dashboard to REST APIs (Axios) to keep data in sync, and added location-based filtering.
